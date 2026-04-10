@@ -13,8 +13,9 @@ import type { Theme } from './types'
 
 import { useTheme } from '..'
 import { themeLocalStorageKey } from './types'
+import { cn } from '@/utilities/ui'
 
-export const ThemeSelector: React.FC = () => {
+export const ThemeSelector: React.FC<{ className?: string }> = ({ className }) => {
   const { setTheme } = useTheme()
   const [value, setValue] = useState('')
 
@@ -37,10 +38,13 @@ export const ThemeSelector: React.FC = () => {
     <Select onValueChange={onThemeChange} value={value}>
       <SelectTrigger
         aria-label="Select a theme"
-        className="w-auto bg-transparent gap-2 pl-0 md:pl-3 border-none"
+        className={cn('w-auto bg-transparent gap-2 pl-0 md:pl-3 border-none', {
+          [className || '']: !!className,
+        })}
       >
         <SelectValue placeholder="Theme" />
       </SelectTrigger>
+
       <SelectContent>
         <SelectItem value="auto">Auto</SelectItem>
         <SelectItem value="light">Light</SelectItem>
