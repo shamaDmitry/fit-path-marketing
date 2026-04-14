@@ -4,6 +4,8 @@ import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { Header as HeaderType } from '@/payload-types'
+import { CMSLink } from '@/components/Link'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -11,8 +13,10 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ]
 
-const Navbar = () => {
+const Navbar: React.FC<{ data: HeaderType }> = ({ data }) => {
+  const navItems = data?.navItems || []
   const [open, setOpen] = useState(false)
+
   const pathname = usePathname()
 
   return (
@@ -25,17 +29,23 @@ const Navbar = () => {
 
         {/* Desktop */}
         <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navItems.map(({ link }, index) => {
+            return (
+              <>
+                <CMSLink key={index} {...link} appearance="link" />
+
+                {/* <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                    pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                  }`}
+                >
+                  {link.label}
+                </Link> */}
+              </>
+            )
+          })}
 
           <Button variant="hero" size="sm">
             Get Started
@@ -52,18 +62,21 @@ const Navbar = () => {
       {open && (
         <div className="border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
           <div className="container flex flex-col gap-4 py-6">
-            {navLinks.map((link) => {
+            {navItems.map(({ link }, index) => {
               return (
-                <Link
+                <>
+                  <CMSLink key={index} {...link} appearance="link" />
+
+                  {/* <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
                   className={`text-sm font-medium transition-colors hover:text-primary ${
                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
                   }`}
                 >
                   {link.label}
-                </Link>
+                </Link> */}
+                </>
               )
             })}
 
